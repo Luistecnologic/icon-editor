@@ -21,6 +21,7 @@ import {
   UploadIcon,
   ImageIcon,
   FileImageIcon,
+  FileCodeIcon,
   CopyIcon
 } from "lucide-react";
 import * as svgs from "lucide-react";
@@ -198,6 +199,10 @@ const Navbar: React.FC = () => {
             <DropdownMenuItem onClick={() => handleDownload("jpg")}>
               <ImageIcon className="mr-2 h-4 w-4" />
               <span>Download as JPG</span>
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => handleDownload("svg")}>
+              <FileCodeIcon className="mr-2 h-4 w-4" />
+              <span>Download as SVG</span>
             </DropdownMenuItem>
             <DropdownMenuItem onClick={handleCopyImage}>
               <CopyIcon className="mr-2 h-4 w-4" />

@@ -1,17 +1,16 @@
-import { toPng, toJpeg } from "html-to-image";
+import { toPng, toJpeg, toSvg } from "html-to-image";
 
 const OPTIONS = {
   cacheBust: true,
   skipFonts: true
 };
 
-export async function handleDownload(type: "png" | "jpg") {
+export async function handleDownload(type: "png" | "jpg" | "svg") {
   const container = document.getElementById("svg-container");
   if (!container) return;
   try {
-    const dataUrl = await (type === "png"
-      ? toPng(container, OPTIONS)
-      : toJpeg(container, OPTIONS));
+    const converters = { png: toPng, jpg: toJpeg, svg: toSvg };
+    const dataUrl = await converters[type](container, OPTIONS);
 
     const link = document.createElement("a");
     link.download = `icon.${type}`;

@@ -1,0 +1,8 @@
+services:
+  icon-editor:
+    build: .
+    image: icon-editor
+    container_name: icon-editor
+    ports:
+      - "8080:80"
+    restart: unless-stopped
