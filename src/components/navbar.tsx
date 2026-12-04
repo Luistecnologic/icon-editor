@@ -145,23 +145,15 @@ const Navbar: React.FC = () => {
 
   return (
     <nav className="flex h-full w-full items-center justify-between gap-2 border-b-2 p-2">
-      <Tooltiper message="View Source Code">
-        <a
-          aria-label="View source code"
-          href="https://github.com/vwh/icon-editor"
-          target="_blank"
-          rel="noreferrer"
-          className="hidden items-center gap-2 text-xl font-bold hover:animate-pulse md:flex"
-        >
-          <img
-            src="./logo.webp"
-            aria-label="Icon editor logo"
-            className="h-10 w-auto"
-            alt="Logo"
-          />
-          <span>Icon Editor</span>
-        </a>
-      </Tooltiper>
+      <div className="hidden items-center gap-2 text-xl font-bold md:flex">
+        <img
+          src="./logo.webp"
+          aria-label="Icon editor logo"
+          className="h-10 w-auto"
+          alt="Logo"
+        />
+        <span>Icon Editor</span>
+      </div>
       <section className="flex gap-1">
         <Tooltiper message="Random Variation">
           <button
